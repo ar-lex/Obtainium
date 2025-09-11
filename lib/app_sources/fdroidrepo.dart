@@ -231,6 +231,7 @@ class FDroidRepo extends AppSource {
           e.querySelector('apkname') != null
         ).toList();
       }
+      String? changeLog = foundApps[0].querySelector('changelog')?.innerHtml;
       String? appAuthorName = foundApps[0].querySelector('author')?.innerHtml;
       if (appAuthorName != null) {
         authorName = appAuthorName;
@@ -265,6 +266,7 @@ class FDroidRepo extends AppSource {
         getApkUrlsFromUrls(apkUrls),
         AppNames(authorName, appName),
         releaseDate: releaseDate,
+        changeLog: changeLog,
       );
     } else {
       throw getObtainiumHttpError(res);
